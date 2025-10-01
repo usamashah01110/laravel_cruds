@@ -9,7 +9,5 @@ class Post extends Model
 {
     use HasFactory;
 
-    Protected $table = 'posts';
-
     Protected $guarded = [];
 }

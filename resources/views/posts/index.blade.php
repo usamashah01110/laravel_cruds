@@ -30,7 +30,7 @@
         @endforeach
 
         </tbody>
-    </table>   {{ $records->links() }}
+    </table>  
 
 @endsection
 

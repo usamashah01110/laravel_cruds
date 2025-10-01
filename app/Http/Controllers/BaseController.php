@@ -6,63 +6,27 @@ use Illuminate\Http\Request;
 
 class BaseController extends Controller
 {
-    protected $repository;
-    protected $modelName;
-    protected $viewPath;
-    protected $rules = [];
+    protected $model;
+    protected $folder_path;
 
-    public function __construct($repository, $modelName, $viewPath)
+    protected $title;
+
+    public function __construct($model, $folder_path, $title)
     {
-        $this->repository = $repository;
-        $this->modelName = $modelName;
-        $this->viewPath = $viewPath;
+        $this->model = $model;
+        $this->folder_path = $folder_path;
+        $this->title = $title;
     }
 
-    public function index()
-    {
-        $records = $this->repository->all();
-        $title = "<h1 class='text-center'> {$this->modelName} Listing </h1>";
-
-        return view("{$this->viewPath}.index", compact('records', 'title'));
+    public function index(){
+        $records = $this->model->paginate(10);
+        $title = "<h1>All {$this->title}</h1>";
+        return view ($this->folder_path.'.index', compact('records', 'title'));
     }
 
-    public function create()
-    {
-        $title = "<h1 class='text-center'> Create {$this->modelName} </h1>";
-        return view("{$this->viewPath}.create", compact('title'));
-    }
+    public function create(){
+        $title = "<h1>Create {$this->title}</h1>";
 
-    public function store(Request $request)
-    {
-        $data = $request->validate($this->rules);
-        $this->repository->create($data);
-        return redirect()->route("{$this->viewPath}.index");
-    }
-
-    public function show($id)
-    {
-        $record = $this->repository->find($id);
-        $title = "<h1 class='text-center'> {$this->modelName} Details </h1>";
-        return view("{$this->viewPath}.show", compact('record', 'title'));
-    }
-
-    public function edit($id)
-    {
-        $record = $this->repository->find($id);
-        $title = "<h1 class='text-center'> Edit {$this->modelName} </h1>";
-        return view("{$this->viewPath}.edit", compact('record', 'title'));
-    }
-
-    public function update(Request $request, $id)
-    {
-        $data = $request->validate($this->rules);
-        $this->repository->update($id, $data);
-        return redirect()->route("{$this->viewPath}.index");
-    }
-
-    public function delete($id)
-    {
-        $this->repository->delete($id);
-        return redirect()->back();
+        return view ($this->folder_path.'.create', compact('title'));
     }
 }
